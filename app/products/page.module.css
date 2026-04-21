@@ -1,0 +1,142 @@
+.page {
+  padding-top: 8rem;
+  padding-bottom: 6rem;
+  min-height: 100vh;
+}
+
+.pageHeader {
+  max-width: 700px;
+  margin-bottom: 5rem;
+}
+
+.intro {
+  font-size: 1rem;
+  color: var(--clr-text-muted);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* Product cards grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 6rem;
+}
+
+.card {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle red glow on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--clr-red);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--clr-crimson);
+  background: var(--clr-surface);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--clr-text-faint);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--clr-text-primary);
+  letter-spacing: 0.02em;
+}
+
+.cardDesc {
+  font-size: 0.9rem;
+  color: var(--clr-text-muted);
+  font-weight: 300;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.cardFooter {
+  border-top: 1px solid var(--clr-border);
+  padding-top: 1.25rem;
+  margin-top: auto;
+}
+
+.comingSoon {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-text-faint);
+}
+
+/* CTA block */
+.ctaBlock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 4rem;
+  background: var(--clr-surface);
+}
+
+.ctaHeading {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 0.92;
+  color: var(--clr-text-primary);
+  margin-top: 0.5rem;
+}
+
+.ctaSub {
+  font-size: 0.9rem;
+  color: var(--clr-text-muted);
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr; }
+  .ctaBlock {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2.5rem;
+  }
+}

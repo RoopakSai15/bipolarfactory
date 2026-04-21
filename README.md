@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bipolar Factory - Website Redesign
 
-## Getting Started
+A redesign of [bipolarfactory.com](https://www.bipolarfactory.com/) built as part of an AI Engineer interview assignment.
 
-First, run the development server:
+---
+
+## My Take on Bipolar Factory
+
+Bipolar Factory reminded me of a scrappier, more execution-focused version of Palantir — government-scale infrastructure (Bihar election counting, Kerala legislative streaming), enterprise retail analytics, sustainability portals — all out of Coimbatore. That breadth is unusual and it's actually their biggest strength. Their current site buries it under Wix scroll animations.
+
+My goal was to let the *work* do the talking. Bold typography, confident whitespace, zero decorative motion. The palette - deep crimson, electric red, slate violet — reflects the weight of what they actually build: systems that run elections, track workers, manage waste at scale. It shouldn't feel like a generic SaaS landing page.
+
+---
+
+## Tech Decisions
+
+**Next.js App Router (JS)** - App Router is the current standard. Server Components by default means most pages ship zero client-side JS unless they explicitly need it.
+
+**SSG everywhere except contact** - Every page except `/contact` is statically generated at build time via the App Router's default behavior. Vercel serves them from CDN. Fast, free, scales to any traffic.
+
+**`generateStaticParams` on case study slugs** - `/case-studies/[slug]` pre-renders every case study at build time. No server needed at runtime.
+
+**Server Actions on the contact form** - No separate API route. The `handleContact` function runs server-side, keeping the client bundle lean.
+
+**CSS Modules** - Scoped styles per component, zero class collisions, no runtime CSS-in-JS cost.
+
+**`lib/data.js` as content layer** - All copy, projects, services, and testimonials live in one file. Rebranding this site for a different company (or my own portfolio) is a 10-minute swap.
+
+---
+
+## Stack
+
+- Next.js 15 (App Router)
+- JavaScript (no TypeScript)
+- CSS Modules
+- Tailwind CSS (utility tokens only)
+- Vercel (deployment)
+
+---
+
+## Pages
+
+| Route | Rendering | Description |
+|---|---|---|
+| `/` | SSG | Hero, Services, Case Studies, Testimonials |
+| `/services` | SSG | Full services + products list |
+| `/products` | SSG | Proprietary product cards |
+| `/case-studies` | SSG | All case studies grid |
+| `/case-studies/[slug]` | SSG | Individual case study detail |
+| `/about` | SSG | Company story, values, location |
+| `/contact` | SSR | Contact form with Server Action |
+| `/privacy` | SSG | Privacy policy |
+
+---
+
+## Running Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+Deployed on Vercel. Push to `main` triggers automatic redeploy.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Built by Roopak - April 2026*

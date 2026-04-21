@@ -1,0 +1,40 @@
+.page {
+  padding-top: 8rem;
+  padding-bottom: 6rem;
+  min-height: 100vh;
+}
+
+.heading {
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  line-height: 0.92;
+  color: var(--clr-text-primary);
+  margin: 1rem 0 3rem;
+}
+
+.content {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.content p {
+  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.content h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--clr-text-primary);
+  letter-spacing: 0.02em;
+  margin-top: 1rem;
+}
+
+.content a {
+  color: var(--clr-violet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
